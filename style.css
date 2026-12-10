@@ -1,41 +1,187 @@
+/*
+ * Estética do app (constants/themes.ts): marfim/mármore, marinho, dourado envelhecido, títulos em
+ * Cormorant Garamond. Tema escuro "mármore negro" automático pelo sistema (prefers-color-scheme).
+ * Contraste dos pares texto/fundo = os mesmos validados no app (WCAG AA).
+ */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorant-garamond-600.woff") format("woff"); /* subconjunto latino, licença OFL (fonts/OFL.txt) */
+  font-weight: 600;
+  font-display: swap;
+}
+
 :root {
-  --bg: #0d0d0d;
-  --surface: #1a1a1a;
-  --border: #333333;
-  --text: #ffffff;
-  --muted: #a1a1aa;
-  --primary: #ff3366;
+  color-scheme: light dark;
+  /* claro — LIGHT_COLORS */
+  --bg: #FBF8F1;            /* background (ivory) */
+  --surface: #FFFDF8;       /* surfaceElevated (pearl) */
+  --border: #D8D1C3;        /* border (stone) */
+  --text: #2E3B55;          /* textPrimary (navy) */
+  --muted: #5E6272;         /* textSecondary (stoneDark) */
+  --primary: #2E3B55;       /* primary (navy) */
+  --on-primary: #FBF8F1;    /* textOnPrimary */
+  --gold: #B08D57;          /* gold (filete) */
+  --gold-strong: #8A6A35;   /* goldStrong (texto dourado) */
+  --link: #4E6E9E;          /* link (porcelainDark) */
+  --shadow: rgba(46, 59, 85, 0.10);
+  --texture-opacity: 0.05;
+  --texture-filter: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* escuro — DARK_COLORS */
+    --bg: #14171E;
+    --surface: #252A35;
+    --border: #363C4A;
+    --text: #F3EFE6;
+    --muted: #B5AFA2;
+    --primary: #A8D7F3;
+    --on-primary: #141B2A;
+    --gold: #C9A66B;
+    --gold-strong: #D4B27A;
+    --link: #A8D7F3;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --texture-opacity: 0.04;
+    --texture-filter: invert(1);   /* veios claros sobre o basalto */
+  }
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
+  position: relative;
+}
+
+/* Textura de mármore sutil (mesmo PNG do app) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("img/marble.png") repeat;
+  background-size: 128px;
+  opacity: var(--texture-opacity);
+  filter: var(--texture-filter);
+  pointer-events: none;
 }
 
 main {
+  position: relative;
   max-width: 720px;
   margin: 0 auto;
   padding: 48px 24px 64px;
 }
 
-h1 { font-size: 2rem; margin: 0 0 8px; }
-h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--primary); }
+h1, h2, .brand {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  color: var(--text);
+}
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 8px; }
+h2 { font-size: 1.5rem; margin: 36px 0 8px; }
 p, li { color: var(--muted); }
 strong { color: var(--text); }
-a { color: var(--primary); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: var(--gold-strong); }
+.updated { font-size: 0.85rem; }
+
+/* Filete dourado sob os títulos */
+h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+.hero h1::after { margin-left: auto; margin-right: auto; }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 20px 24px;
-  margin-top: 24px;
+  margin-top: 28px;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+.card.highlight { border-color: var(--gold); }
+
+/* Topo das páginas internas */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  text-decoration: none;
+  margin-bottom: 28px;
+}
+.brand img { width: 40px; height: 40px; }
+
+/* Capa */
+.hero { text-align: center; }
+.hero .logo { width: 168px; height: 168px; margin: 0 auto 8px; display: block; }
+.hero .tagline { font-size: 1.05rem; max-width: 520px; margin: 12px auto 0; }
+
+/* Logo claro/escuro */
+.logo-dark { display: none !important; }
+@media (prefers-color-scheme: dark) {
+  .logo-light { display: none !important; }
+  .logo-dark { display: block !important; }
+  .brand .logo-dark { display: inline !important; }
 }
 
-nav { margin-top: 40px; display: flex; gap: 20px; flex-wrap: wrap; }
-.updated { font-size: 0.85rem; }
+/* Botões de download */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 36px;
+}
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px var(--shadow); }
+.btn:active { transform: scale(0.98); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover { color: var(--on-primary); }
+.btn-secondary { background: var(--surface); color: var(--text); border: 1.5px solid var(--gold); }
+.btn-secondary:hover { color: var(--text); }
+.action small { color: var(--muted); font-size: 0.85rem; }
+
+nav { margin-top: 44px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.subpage nav { justify-content: flex-start; }
+
+footer { margin-top: 28px; text-align: center; font-size: 0.8rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn:hover, .btn:active { transform: none; }
+}

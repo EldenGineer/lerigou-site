@@ -4,14 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lerigou</title>
+  <meta name="description" content="Lerigou: um app pessoal, feito de presente, para guardar os momentos de um casal.">
+  <meta name="theme-color" content="#FBF8F1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171E" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="fonts/cormorant-garamond-600.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>Lerigou</h1>
-    <p>Um app pessoal, feito de presente, para guardar fotos, vídeos e momentos especiais de um casal.</p>
+    <header class="hero">
+      <img class="logo logo-light" src="img/logo.png" alt="Logo do Lerigou: um L dentro de uma coroa de louros, com um coração">
+      <img class="logo logo-dark" src="img/logo-dark.png" alt="" aria-hidden="true">
+      <h1>Lerigou</h1>
+      <p class="tagline">Um app pessoal, feito de presente, para guardar fotos, vídeos e momentos especiais de um casal.</p>
+    </header>
 
-    <div class="card">
+    <!--
+      Downloads servidos pelo Worker do Cloudflare (lerigou-apk), que faz a restrição de acesso.
+      Trocar aqui se o endereço mudar.
+    -->
+    <section class="actions" aria-label="Baixar o app">
+      <div class="action">
+        <a class="btn btn-primary" href="https://lerigou-apk.leandroedueng.workers.dev/download" rel="nofollow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Baixar o Lerigou
+        </a>
+        <small>Primeira instalação no celular (Android)</small>
+      </div>
+      <div class="action">
+        <a class="btn btn-secondary" href="https://lerigou-apk.leandroedueng.workers.dev/atualizar" rel="nofollow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          Baixar atualização
+        </a>
+        <small>Já tem o app? Instale por cima: suas fotos e vídeos continuam no celular</small>
+      </div>
+    </section>
+
+    <div class="card highlight">
       <p><strong>Não é um app público.</strong> O Lerigou não está em nenhuma loja de aplicativos e é usado
         por uma única pessoa.</p>
       <p>Tudo fica no próprio celular. O login com Google existe apenas para guardar uma cópia de segurança
@@ -22,6 +52,7 @@
       <a href="privacidade.html">Política de Privacidade</a>
       <a href="termos.html">Termos de Uso</a>
     </nav>
+    <footer>Feito com carinho ❤</footer>
   </main>
 </body>
 </html>
