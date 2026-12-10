@@ -1,5 +1,5 @@
 /*
- * Estética do app (constants/themes.ts): marfim/mármore, marinho, dourado envelhecido, títulos em
+ * Estética do app (constants/themes.ts): paleta rosa antigo — porcelana/mármore, vinho rosado, ouro rosado, títulos em
  * Cormorant Garamond. Tema escuro "mármore negro" automático pelo sistema (prefers-color-scheme).
  * Contraste dos pares texto/fundo = os mesmos validados no app (WCAG AA).
  */
@@ -12,38 +12,38 @@
 
 :root {
   color-scheme: light dark;
-  /* claro — LIGHT_COLORS */
-  --bg: #FBF8F1;            /* background (ivory) */
-  --surface: #FFFDF8;       /* surfaceElevated (pearl) */
-  --border: #D8D1C3;        /* border (stone) */
-  --text: #2E3B55;          /* textPrimary (navy) */
-  --muted: #5E6272;         /* textSecondary (stoneDark) */
-  --primary: #2E3B55;       /* primary (navy) */
-  --on-primary: #FBF8F1;    /* textOnPrimary */
-  --gold: #B08D57;          /* gold (filete) */
-  --gold-strong: #8A6A35;   /* goldStrong (texto dourado) */
-  --link: #4E6E9E;          /* link (porcelainDark) */
-  --shadow: rgba(46, 59, 85, 0.10);
+  /* claro — LIGHT_COLORS (paleta rosa antigo) */
+  --bg: #FBF6F5;            /* background (porcelana rosada) */
+  --surface: #FFFCFB;       /* surfaceElevated (pearl) */
+  --border: #E5C5C5;        /* border (blush) */
+  --text: #4A2C2E;          /* textPrimary (cacau) */
+  --muted: #6A4C4E;         /* textSecondary (cacau suave) */
+  --primary: #7A3E45;       /* primary (vinho rosado) */
+  --on-primary: #FBF6F5;    /* textOnPrimary */
+  --gold: #B88A5E;          /* gold (ouro rosado, filete) */
+  --gold-strong: #86593A;   /* goldStrong (texto dourado) */
+  --link: #8A4352;          /* link */
+  --shadow: rgba(74, 44, 46, 0.10);
   --texture-opacity: 0.05;
   --texture-filter: none;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* escuro — DARK_COLORS */
-    --bg: #14171E;
-    --surface: #252A35;
-    --border: #363C4A;
-    --text: #F3EFE6;
-    --muted: #B5AFA2;
-    --primary: #A8D7F3;
-    --on-primary: #141B2A;
-    --gold: #C9A66B;
-    --gold-strong: #D4B27A;
-    --link: #A8D7F3;
+    /* escuro — DARK_COLORS ("mármore negro" com acentos rosa) */
+    --bg: #171214;
+    --surface: #2B2326;
+    --border: #3D3236;
+    --text: #F5EBEA;
+    --muted: #C4AFAE;
+    --primary: #D7A9A9;
+    --on-primary: #2A1A1C;
+    --gold: #C9A27E;
+    --gold-strong: #DDBA94;
+    --link: #E5C5C5;
     --shadow: rgba(0, 0, 0, 0.35);
-    --texture-opacity: 0.04;
-    --texture-filter: invert(1);   /* veios claros sobre o basalto */
+    --texture-opacity: 0.05;
+    --texture-filter: brightness(2.4);   /* veios rosados clareados sobre o basalto */
   }
 }
 
